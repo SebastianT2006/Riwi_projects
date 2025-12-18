@@ -1,0 +1,178 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+    gap: 1rem;
+}
+
+/* Small tablets (600px y más) */
+@media (min-width: 37.5em) {  /* 600px / 16 = 37.5em */
+    body {
+        font-size: 17px;
+    }
+}
+
+/* Tablets (768px y más) */
+@media (min-width: 48em) {  /* 768px / 16 = 48em */
+    body {
+        font-size: 18px;
+    }
+}
+
+/* Desktop (1024px y más) */
+@media (min-width: 64em) {  /* 1024px / 16 = 64em */
+    body {
+        font-size: 19px;
+    }
+}
+
+/* Large Desktop (1280px y más) */
+@media (min-width: 80em) {  /* 1280px / 16 = 80em */
+    body { /* Initial and general modification for the entire document */
+        padding: 70px 0 70px 0;
+        font-family: "Roboto", sans-serif;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+    .header { /* general change for the top */
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 70px;
+    }
+    .logo { /* modification to the size of the brand logo */
+        height: 24px;
+        width: 154.49px;
+    }
+    .navbar { /* Specified modification to the options bar */
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        font-size: 16px;
+    }
+    .user{/* General change to user buttons */
+        height: 40px;
+        width: 182px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+    }
+    .log{/* modification specified to login button */
+        color: #4CAF4F;
+        flex-grow: 1;
+        height: 40px;
+        border: none;
+        background-color: white;
+    }
+    .sig{/* Specific modification to sigin button */
+        background-color: #4CAF4F;
+        flex-grow: 1;
+        height: 40px;
+        border-radius: 6px;
+        border-color: #4CAF4F;
+        color: white;
+    }
+    .sectionFirst { /* order of the main section */
+        display: flex;
+        height: 599px;
+        padding-left: 40px;
+        color: rgb(108, 108, 108);
+    
+    }
+    .sectionFirst__article{/* specification for text and image container */
+        height: 276px;
+        width: 657px;
+    }
+    .other{/* text adjustment and alignment */
+        display: flex;
+        flex-direction: column;
+    }
+    .sectionFirst__tittle{ /* changing the size of the main text */
+        font-size: 64px;
+    }
+    .img-desktop {/* adjustment of image size */
+        width: 391px;
+        height: 407px;
+    }
+    .sectionFirst__button { /* changes in boton such as size and color */
+        background-color: #4CAF4F;
+        border-color: #4CAF4F;
+        border-radius: 4px;
+        height: 52px;
+        width: 128px;
+        font-size: 16px;
+        color: white;
+    }
+    .advertising {/* initial settings for advertising space */
+        display: flex;
+        flex-direction:column;
+        justify-content: stretch;
+        height: 190px;
+        color: rgb(108, 108, 108);
+    
+    }
+    .advertising__title{/* Specific settings for changes in the main text */
+        display: flex;
+        justify-content: center;
+        font-size: 36px;
+        margin: 0;
+    }
+    .advertising__text{/* specific settings in general text */
+        display: flex;
+        justify-content: center;
+    }
+    .advertising__images{/* alignment and distribution of advertising images */
+        display: flex;
+        justify-content: space-between;
+        height: 100px
+    }
+    .client{ /* size adjustment for advertising images */
+        height: 48px;
+        width: 48px;
+    }
+    .information{/* cambios en el texto principal */
+        display: flex;
+        flex-direction: column;
+        justify-items: center;
+        align-items: center;
+        color: rgb(108, 108, 108);
+    }
+    .services__tittle {/* changes in the main text */
+        height: 88px;
+        width: 542px;
+        font-size: 36px;
+        text-align: center;
+    }
+    .objects{/* Initial settings for information cards */
+        display: flex;
+        align-content: center;
+        justify-content: space-around;
+        height: 280px;
+    }
+    .cube{/* specific settings for each part of the card content */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 299px;
+        height: 280px;
+        text-align:center;
+        color: rgb(108, 108, 108);
+    }
+    .club{/* adjust to the image of the cards*/
+        height: 56px;
+        width: 65px;
+    }
+    .objects__tittle{/* Specific settings for card titles */
+        height: 14px;
+        width: 167px;
+        font-size: 29px;
+    }
+    .objects__text{/* adjustments to the text on the cards */
+        font-size: 16px;
+        margin-top: 4rem;
+        height: 60px;
+        width: 251px;
+    }
+}
