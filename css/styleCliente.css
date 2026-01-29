@@ -1,0 +1,84 @@
+
+
+body {
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+
+
+  .nav-bar_menu ul {
+    /* Home... forma lista*/
+    display: flex;
+    /* Espacio entre los objetos*/
+    gap: 40px;
+    list-style: none;
+    
+
+    a {
+        text-decoration-style: none;
+      color: black;
+      text-decoration: none;
+    }
+  }
+
+
+.car-card,
+.car-card.card-body{
+    background-color:black;
+    h6{
+        color: rgb(0, 0, 0);
+    }
+    strong{
+        color: black;
+    }
+    
+}
+.car-card{
+    margin-bottom: 20px;
+    align-items: center;
+    padding: 10px;
+    
+    
+}
+.car-card img {
+  height: 180px;
+  width: 180px;
+  margin: auto;        /* misma altura para todas */
+   /* muestra la imagen completa */
+}
+
+.row2{
+    padding: 20px;
+}
+
+#carrito{
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+}
+
+@media screen and (max-width: 320px) {
+  .nav-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* Espacio entre logo, menú y login */
+
+    .nav-bar_login {
+      display: none;
+    }
+
+    .nav-bar_logo h1 {
+      font-size: 42px; /* Reducimos el logo para que quepa bien */
+      text-align: center;
+    }
+
+    .nav-bar_menu {
+      display: none;
+    }
+  }
+}
+
+
