@@ -5,6 +5,14 @@ body{
     background-color: #1f6bbc;
 }
 
+.container-e{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    justify-items: center;
+
+}
+
 .card {
     width: 200px;
     height: 300px;
@@ -71,12 +79,7 @@ body{
     color:#adadad;
 }
 
-.container{
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
+
 
 nav ul {
     list-style-type: none;
