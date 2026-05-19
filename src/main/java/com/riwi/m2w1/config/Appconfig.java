@@ -1,37 +1,44 @@
 package com.riwi.m2w1.config;
 
-
-
+import com.riwi.m2w1.models.Event;
+import com.riwi.m2w1.models.Venue;
+import com.riwi.m2w1.repositories.EventRepository;
+import com.riwi.m2w1.repositories.VenueRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import com.riwi.m2w1.models.Event;
-import com.riwi.m2w1.repositories.EventRepository;
-import com.riwi.m2w1.models.Venue;
-import com.riwi.m2w1.repositories.VenueRepository;
-
-
-
-// mplementar una clase `@Configuration` que utilice la anotación `@Bean` para cargar datos iniciales (Seeders) en el arranque de la aplicación.
+/**
+ * Seeder de datos iniciales.
+ *
+ * Solo inserta datos si las tablas están vacías (idempotente).
+ * Con H2 persistente, tras el primer arranque ya no vuelve a insertar.
+ */
 @Configuration
 public class Appconfig {
+
     @Bean
-    public CommandLineRunner seedData(EventRepository eventRepository) {
+    public CommandLineRunner seedEvents(EventRepository eventRepository) {
         return args -> {
-            eventRepository.getAllEvents().add(new Event(1, "Concierto de Rock", "2024-07-15", "Un concierto de rock con bandas locales."));
-            eventRepository.getAllEvents().add(new Event(2, "Feria de Comida", "2024-08-20", "Una feria gastronómica con comida de todo el mundo."));
-            eventRepository.getAllEvents().add(new Event(3, "Exposición de Arte", "2024-09-10", "Una exposición de arte contemporáneo con artistas emergentes."));
+            // Solo sembrar si la tabla está vacía
+            if (eventRepository.count() == 0) {
+                eventRepository.save(new Event(null, "Concierto de Rock",    "2024-07-15", "Un concierto de rock con bandas locales."));
+                eventRepository.save(new Event(null, "Feria de Comida",      "2024-08-20", "Una feria gastronómica con comida de todo el mundo."));
+                eventRepository.save(new Event(null, "Exposición de Arte",   "2024-09-10", "Una exposición de arte contemporáneo con artistas emergentes."));
+                System.out.println("✅ Eventos de prueba insertados.");
+            }
         };
     }
 
     @Bean
     public CommandLineRunner seedVenues(VenueRepository venueRepository) {
         return args -> {
-            venueRepository.getAllVenues().add(new Venue(1, "Teatro Principal", "Cra. 65 #8B-91, Guayabal, Medellín, Guayabal, Medellín, Antioquia", 500));
-            venueRepository.getAllVenues().add(new Venue(2, "Centro de Convenciones", "Cl. 16 #55-129, Guayabal, Medellín, Guayabal, Medellín, Antioquia.", 1000));
-            venueRepository.getAllVenues().add(new Venue(3, "Parque Central", "Cl 10 #50-267, Guayabal, Medellín, Guayabal, Medellín, Antioquia.", 2000));
+            if (venueRepository.count() == 0) {
+                venueRepository.save(new Venue(null, "Teatro Principal",      "Cra. 65 #8B-91, Guayabal, Medellín",  500));
+                venueRepository.save(new Venue(null, "Centro de Convenciones","Cl. 16 #55-129, Guayabal, Medellín",  1000));
+                venueRepository.save(new Venue(null, "Parque Central",        "Cl 10 #50-267, Guayabal, Medellín",   2000));
+                System.out.println("✅ Venues de prueba insertados.");
+            }
         };
     }
-
 }

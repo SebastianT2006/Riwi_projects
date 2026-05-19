@@ -1,42 +1,17 @@
 package com.riwi.m2w1.repositories;
 
-import org.springframework.stereotype.Repository;
-import java.util.ArrayList;
-import java.util.List;
 import com.riwi.m2w1.models.Venue;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
+/**
+ * Repositorio JPA para Venue.
+ * Derived Query: busca venues por nombre (parcial, case-insensitive).
+ */
 @Repository
-public class VenueRepository {
-    private List<Venue> venues = new ArrayList<>();
+public interface VenueRepository extends JpaRepository<Venue, Long> {
 
-    public List<Venue> getAllVenues() {
-        return venues;
-    }
-
-    public Venue getByID(Integer id) {
-        return venues.stream()
-                .filter(v -> v.getId().equals(id))
-                .findFirst()
-                .orElseThrow(() -> new RuntimeException("Lugar no encontrado"));
-    }
-     public void deleteByID(Integer id) {
-        venues.removeIf(venue -> venue.getId().equals(id));
-    }
-    public boolean existsByID(Integer id) {
-        return venues.stream()
-                .anyMatch(venue -> venue.getId().equals(id));
-    }
-
-    public void update(Integer id, Venue updatedVenue) {
-    for (int i = 0; i < venues.size(); i++) {
-        if (venues.get(i).getId().equals(id)) {
-            updatedVenue.setId(id);
-            venues.set(i, updatedVenue);
-            return;
-        }
-    }
-}
-public void createVenue(Venue venue) {
-    venues.add(venue);
-}
+    Page<Venue> findByNameContainingIgnoreCase(String name, Pageable pageable);
 }

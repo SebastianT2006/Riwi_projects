@@ -1,57 +1,64 @@
 package com.riwi.m2w1.service;
-import java.util.List;
 
-import org.springframework.stereotype.Service;
-
+import com.riwi.m2w1.exceptions.ResourceNotFoundException;
 import com.riwi.m2w1.models.Venue;
 import com.riwi.m2w1.repositories.VenueRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 
+/**
+ * Servicio para la lógica de negocio de Venues.
+ */
 @Service
 public class VenueService {
+
     private final VenueRepository venueRepository;
 
     public VenueService(VenueRepository venueRepository) {
         this.venueRepository = venueRepository;
     }
 
-    public List<Venue> findAll() {
-        return venueRepository.getAllVenues();
+    // ── READ ALL (paginado) ───────────────────────────────────────────────────
+    public Page<Venue> findAll(Pageable pageable) {
+        return venueRepository.findAll(pageable);
     }
 
-    public Venue getByID(Integer id) {
-        return venueRepository.getByID(id);
+    // ── READ (búsqueda por nombre parcial) ───────────────────────────────────
+    public Page<Venue> findByName(String name, Pageable pageable) {
+        return venueRepository.findByNameContainingIgnoreCase(name, pageable);
     }
 
-    public void deleteById(Integer id) {
-        if (!venueRepository.existsByID(id)) {
-            throw new RuntimeException("El lugar no existe");
+    // ── READ ONE ─────────────────────────────────────────────────────────────
+    public Venue getById(Long id) {
+        return venueRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Lugar con ID " + id + " no encontrado"));
+    }
+
+    // ── CREATE ───────────────────────────────────────────────────────────────
+    public Venue createVenue(Venue venue) {
+        venue.setId(null);
+        return venueRepository.save(venue);
+    }
+
+    // ── UPDATE ───────────────────────────────────────────────────────────────
+    public Venue updateVenue(Long id, Venue updatedVenue) {
+        Venue existing = getById(id); // lanza 404 si no existe
+
+        existing.setName(updatedVenue.getName());
+        existing.setAddress(updatedVenue.getAddress());
+        existing.setCapacity(updatedVenue.getCapacity());
+
+        return venueRepository.save(existing);
+    }
+
+    // ── DELETE ───────────────────────────────────────────────────────────────
+    public void deleteById(Long id) {
+        if (!venueRepository.existsById(id)) {
+            throw new ResourceNotFoundException(
+                    "Lugar con ID " + id + " no encontrado");
         }
-        venueRepository.deleteByID(id);
+        venueRepository.deleteById(id);
     }
-
-
-    public void updateVenue(Integer id, Venue updatedVenue) {
-
-    Venue existing = venueRepository.getByID(id);
-
-    if (existing == null) {
-        throw new RuntimeException("El lugar no existe");
-    }
-
-    venueRepository.update(id, updatedVenue);
-}
-
-public void createVenue(Venue venue) {
-
-    // Validaciones de campos
-    if (venue.getName() == null || venue.getName().isEmpty()) {
-        throw new RuntimeException("Nombre requerido");
-    }
-
-    // generar ID automático
-    int newId = venueRepository.getAllVenues().size() + 1;
-    venue.setId(newId);
-
-    venueRepository.createVenue(venue);
-}
 }

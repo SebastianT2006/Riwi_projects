@@ -1,87 +1,92 @@
 package com.riwi.m2w1.service;
-import java.util.List;
 
-import org.springframework.stereotype.Service;
-
+import com.riwi.m2w1.exceptions.ResourceNotFoundException;
 import com.riwi.m2w1.models.Event;
 import com.riwi.m2w1.repositories.EventRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 
-
+/**
+ * Servicio para la lógica de negocio de Events.
+ *
+ * Ahora usa JpaRepository → la persistencia es real (H2 en archivo).
+ * Los métodos devuelven Page<Event> para soportar paginación y ordenamiento.
+ */
 @Service
 public class EventService {
+
     private final EventRepository eventRepository;
 
     public EventService(EventRepository eventRepository) {
         this.eventRepository = eventRepository;
     }
 
-    public String ValidationDate(String date) {
-        if (date == null || date.trim().isEmpty()) {
-            return "La fecha del evento no puede estar vacía.";
+    // ── READ ALL (paginado + ordenable) ──────────────────────────────────────
+    /**
+     * Devuelve una página de eventos.
+     * El cliente puede pasar ?page=0&size=10&sort=name,asc
+     */
+    public Page<Event> findAll(Pageable pageable) {
+        return eventRepository.findAll(pageable);
+    }
+
+    // ── READ (búsqueda por nombre parcial) ───────────────────────────────────
+    public Page<Event> findByName(String name, Pageable pageable) {
+        return eventRepository.findByNameContainingIgnoreCase(name, pageable);
+    }
+
+    // ── READ ONE ─────────────────────────────────────────────────────────────
+    /**
+     * Busca un evento por ID.
+     * Lanza ResourceNotFoundException (→ 404) si no existe.
+     */
+    public Event getById(Long id) {
+        return eventRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Evento con ID " + id + " no encontrado"));
+    }
+
+    // ── CREATE ───────────────────────────────────────────────────────────────
+    /**
+     * Guarda un nuevo evento en la BD.
+     * El ID es generado automáticamente por Hibernate (@GeneratedValue).
+     */
+    public Event createEvent(Event event) {
+        // El ID lo asigna la BD; asegurar que no venga del cliente
+        event.setId(null);
+        return eventRepository.save(event);
+    }
+
+    // ── UPDATE ───────────────────────────────────────────────────────────────
+    /**
+     * Actualiza un evento existente.
+     * Valida que el recurso exista antes de actualizar (→ 404 si no existe).
+     */
+    public Event updateEvent(Long id, Event updatedEvent) {
+        // Verifica existencia (lanza 404 si no existe)
+        Event existing = getById(id);
+
+        // Actualizar los campos (conservar el ID original)
+        existing.setName(updatedEvent.getName());
+        existing.setDate(updatedEvent.getDate());
+        existing.setDescription(updatedEvent.getDescription());
+
+        return eventRepository.save(existing);
+    }
+
+    // ── DELETE ───────────────────────────────────────────────────────────────
+    /**
+     * Elimina físicamente un evento por ID.
+     * Lanza 404 si no existe.
+     * El controller devuelve 204 No Content al borrar exitosamente.
+     */
+    public void deleteById(Long id) {
+        // Verifica que existe antes de borrar
+        if (!eventRepository.existsById(id)) {
+            throw new ResourceNotFoundException(
+                    "Evento con ID " + id + " no encontrado");
         }
-        // Validar formato de fecha (YYYY-MM-DD)
-        if (!date.matches("\\d{4}-\\d{2}-\\d{2}")) {
-            return "La fecha del evento debe tener el formato YYYY-MM-DD.";
-        }
-        return null; // No hay errores
+        eventRepository.deleteById(id);
     }
-
-    public String ValidationDescription(String description) {
-        if (description == null || description.trim().isEmpty()) {
-            return "La descripción del evento no puede estar vacía.";
-        }
-        return null; // No hay errores
-    }
-
-    public String EventExists(Integer id) {
-        if (id == null) {
-            return "El ID del evento no puede ser nulo.";
-        }
-        boolean exists = eventRepository.getAllEvents().stream()
-                .anyMatch(event -> event.getId().equals(id));
-        if (!exists) {
-            return "El evento con ID " + id + " no existe.";
-        }
-        return null; // No hay errores
-    }
-
-    public List<Event> findAll() {
-        return eventRepository.getAllEvents();
-    }
-
-public Event getByID(Integer id) {
-    return eventRepository.getByID(id);
-}
-
-public void deleteById(Integer id) {
-    if (!eventRepository.existsByID(id)) {
-        throw new RuntimeException("El evento no existe");
-    }
-    eventRepository.deleteByID(id);
-}
-public void updateEvent(Integer id, Event updatedEvent) {
-
-    Event existing = eventRepository.getByID(id);
-
-    if (existing == null) {
-        throw new RuntimeException("El evento no existe");
-    }
-
-    eventRepository.update(id, updatedEvent);
-}
-public void createEvent(Event event) {
-
-    // Validaciones de campos
-    if (event.getName() == null || event.getName().isEmpty()) {
-        throw new RuntimeException("Nombre requerido");
-        
-    }
-
-    // generar ID automático
-    int newId = eventRepository.getAllEvents().size() + 1;
-    event.setId(newId);
-
-    eventRepository.createEvent(event);
-}
-
 }
