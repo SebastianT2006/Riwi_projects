@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
  * Controlador REST para Lugares (Venues).
  */
 @RestController
-@RequestMapping("/venues")
+@RequestMapping("/api/venues")
 @Tag(name = "Lugares", description = "CRUD completo de lugares con paginación y ordenamiento.")
 public class VenueController {
 

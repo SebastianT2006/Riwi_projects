@@ -31,7 +31,7 @@ import org.springframework.web.bind.annotation.*;
  *   DELETE /events/{id}       → eliminar                (204 / 404)
  */
 @RestController
-@RequestMapping("/events")
+@RequestMapping("/api/events")
 @Tag(name = "Eventos", description = "CRUD completo de eventos con paginación y ordenamiento.")
 public class EventController {
 
