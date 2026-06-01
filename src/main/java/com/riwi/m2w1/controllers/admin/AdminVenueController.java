@@ -2,21 +2,10 @@ package com.riwi.m2w1.controllers.admin;
 
 import com.riwi.m2w1.models.Venue;
 import com.riwi.m2w1.service.VenueService;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
-/**
- * Controlador MVC de VISTA para Venues.
- *
- * GET  /admin/venues       → listado (admin/venues/list)
- * GET  /admin/venues/new   → formulario vacío (admin/venues/form)
- * POST /admin/venues/save  → guardar y redirigir (PRG)
- */
 @Controller
 @RequestMapping("/admin/venues")
 public class AdminVenueController {
@@ -29,10 +18,7 @@ public class AdminVenueController {
 
     @GetMapping
     public String listVenues(Model model) {
-        List<Venue> venues = venueService
-                .findAll(PageRequest.of(0, 100, Sort.by("id").ascending()))
-                .getContent();
-        model.addAttribute("venues", venues);
+        model.addAttribute("venues", venueService.findAll());
         return "admin/venues/list";
     }
 
@@ -42,9 +28,25 @@ public class AdminVenueController {
         return "admin/venues/form";
     }
 
+    @GetMapping("/edit/{id}")
+    public String editVenueForm(@PathVariable Long id, Model model) {
+        model.addAttribute("venue", venueService.getById(id));
+        return "admin/venues/form";
+    }
+
     @PostMapping("/save")
     public String saveVenue(@ModelAttribute Venue venue) {
-        venueService.createVenue(venue);
+        if (venue.getId() != null) {
+            venueService.updateVenue(venue.getId(), venue);
+        } else {
+            venueService.createVenue(venue);
+        }
+        return "redirect:/admin/venues";
+    }
+
+    @PostMapping("/delete/{id}")
+    public String deleteVenue(@PathVariable Long id) {
+        venueService.deleteById(id);
         return "redirect:/admin/venues";
     }
 }

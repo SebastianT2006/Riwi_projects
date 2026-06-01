@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="es">
 
-<head th:replace="~{fragments/layout :: head('Nuevo Evento')}"></head>
+<head th:replace="~{fragments/layout :: head('Evento')}"></head>
 
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
@@ -10,51 +10,96 @@
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="/admin/events">Eventos</a></li>
-            <li class="breadcrumb-item active">Nuevo Evento</li>
+            <li class="breadcrumb-item active" th:text="${event.id != null} ? 'Editar Evento' : 'Nuevo Evento'"></li>
         </ol>
     </nav>
 
     <div class="row justify-content-center">
-        <div class="col-md-7">
+        <div class="col-md-8">
             <div class="card shadow-sm">
                 <div class="card-header">
-                    <i class="bi bi-plus-circle"></i> Registrar Nuevo Evento
+                    <i class="bi bi-calendar-plus"></i>
+                    <span th:text="${event.id != null} ? 'Editar Evento' : 'Registrar Nuevo Evento'"></span>
                 </div>
                 <div class="card-body">
                     <!--
-                        th:action  → URL del POST en el controller de vista.
-                        th:object  → vincula el objeto Event al formulario.
+                        TASK 4 — Formulario relacional dinámico.
+                        - Desplegable Venue (Many-to-One obligatorio).
+                        - Checkboxes Category (Many-to-Many).
                     -->
                     <form th:action="@{/admin/events/save}"
                           th:object="${event}"
                           method="post">
 
+                        <!-- ID oculto para edición -->
+                        <input type="hidden" th:field="*{id}" />
+
                         <div class="mb-3">
-                            <label for="name" class="form-label fw-semibold">Nombre</label>
-                            <!-- th:field="*{name}" → enlaza el campo name del objeto -->
+                            <label for="name" class="form-label fw-semibold">Nombre del Evento</label>
                             <input type="text" id="name" th:field="*{name}"
                                    class="form-control"
                                    placeholder="Ej: Concierto de Jazz" required/>
                         </div>
 
                         <div class="mb-3">
-                            <label for="date" class="form-label fw-semibold">Fecha (YYYY-MM-DD)</label>
+                            <label for="date" class="form-label fw-semibold">Fecha</label>
                             <input type="date" id="date" th:field="*{date}"
                                    class="form-control" required/>
                         </div>
 
-                        <div class="mb-4">
+                        <div class="mb-3">
                             <label for="description" class="form-label fw-semibold">Descripción</label>
                             <textarea id="description" th:field="*{description}"
                                       class="form-control" rows="3"
                                       placeholder="Describe el evento..." required></textarea>
                         </div>
 
+                        <!--
+                            TASK 4 — Desplegable dinámico de Venues.
+                            Many-to-One obligatorio; se preselecciona si ya tiene venue.
+                        -->
+                        <div class="mb-3">
+                            <label for="venueId" class="form-label fw-semibold">
+                                <i class="bi bi-geo-alt"></i> Lugar (Venue)
+                                <span class="text-danger">*</span>
+                            </label>
+                            <select id="venueId" name="venueId" class="form-select" required>
+                                <option value="">-- Selecciona un lugar --</option>
+                                <option th:each="v : ${venues}"
+                                        th:value="${v.id}"
+                                        th:text="${v.name + ' — ' + v.city + ' (cap. ' + v.capacity + ')'}"
+                                        th:selected="${event.venue != null && event.venue.id == v.id}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <!--
+                            TASK 4 — Checkboxes dinámicos de Categorías.
+                            Many-to-Many; se premarcan las categorías ya asignadas.
+                        -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-tags"></i> Categorías
+                            </label>
+                            <div class="row g-2">
+                                <div th:each="cat : ${categories}" class="col-md-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               name="categoryIds"
+                                               th:value="${cat.id}"
+                                               th:id="'cat_' + ${cat.id}"
+                                               th:checked="${event.categories != null
+                                                             && event.categories.contains(cat)}"/>
+                                        <label class="form-check-label"
+                                               th:for="'cat_' + ${cat.id}"
+                                               th:text="${cat.name}"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="d-flex gap-2">
-                            <!--
-                                ESCENARIO 3 — Al hacer clic en "Guardar":
-                                el POST va al controller → createEvent() → redirect:/admin/events
-                            -->
                             <button type="submit" class="btn btn-primary">
                                 <i class="bi bi-save"></i> Guardar Evento
                             </button>

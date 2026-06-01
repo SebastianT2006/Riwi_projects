@@ -6,12 +6,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-/**
- * Repositorio JPA para Venue.
- * Derived Query: busca venues por nombre (parcial, case-insensitive).
- */
 @Repository
 public interface VenueRepository extends JpaRepository<Venue, Long> {
 
     Page<Venue> findByNameContainingIgnoreCase(String name, Pageable pageable);
+
+    Page<Venue> findByCityContainingIgnoreCase(String city, Pageable pageable);
 }

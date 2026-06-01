@@ -9,7 +9,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * Entidad JPA que representa un Lugar (venue) en la base de datos.
+ * Entidad JPA que representa un Lugar (Venue) en la base de datos.
+ * TASK 1 — Evolución del Modelo Geográfico: campo city añadido.
  */
 @Entity
 @Table(name = "venues")
@@ -31,6 +32,13 @@ public class Venue {
     @Column(nullable = false, length = 300)
     @NotBlank(message = "La dirección es obligatoria")
     private String address;
+
+    /**
+     * Ciudad del lugar. TASK 1 — campo obligatorio para segmentación geográfica.
+     */
+    @Column(nullable = false, length = 100)
+    @NotBlank(message = "La ciudad es obligatoria")
+    private String city;
 
     /** Capacidad de personas; debe ser al menos 1 */
     @Column(nullable = false)

@@ -1,92 +1,173 @@
 package com.riwi.m2w1.service;
 
+import com.riwi.m2w1.dto.EventSummaryDTO;
 import com.riwi.m2w1.exceptions.ResourceNotFoundException;
+import com.riwi.m2w1.models.Category;
 import com.riwi.m2w1.models.Event;
+import com.riwi.m2w1.models.Venue;
+import com.riwi.m2w1.repositories.CategoryRepository;
 import com.riwi.m2w1.repositories.EventRepository;
-import org.springframework.data.domain.Page;
+import com.riwi.m2w1.repositories.VenueRepository;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Servicio para la lógica de negocio de Events.
  *
- * Ahora usa JpaRepository → la persistencia es real (H2 en archivo).
- * Los métodos devuelven Page<Event> para soportar paginación y ordenamiento.
+ * TASK 1 — Soft-delete: deactivate() en lugar de deleteById().
+ * TASK 2 — Slice<T>: evita COUNT total; DTO plano para listados masivos.
+ * TASK 3 — Filtros: ciudad, categoría, rango de fechas, capacidad.
  */
 @Service
 public class EventService {
 
     private final EventRepository eventRepository;
+    private final VenueRepository venueRepository;
+    private final CategoryRepository categoryRepository;
 
-    public EventService(EventRepository eventRepository) {
+    public EventService(EventRepository eventRepository,
+                        VenueRepository venueRepository,
+                        CategoryRepository categoryRepository) {
         this.eventRepository = eventRepository;
+        this.venueRepository = venueRepository;
+        this.categoryRepository = categoryRepository;
     }
 
-    // ── READ ALL (paginado + ordenable) ──────────────────────────────────────
+    // ── CATÁLOGO (Slice + EntityGraph, sin N+1) ───────────────────────────────
+
     /**
-     * Devuelve una página de eventos.
-     * El cliente puede pasar ?page=0&size=10&sort=name,asc
+     * TASK 2 — Catálogo paginado optimizado (Slice + EntityGraph).
      */
-    public Page<Event> findAll(Pageable pageable) {
-        return eventRepository.findAll(pageable);
+    public Slice<Event> findCatalog(Pageable pageable) {
+        return eventRepository.findCatalog(pageable);
     }
 
-    // ── READ (búsqueda por nombre parcial) ───────────────────────────────────
-    public Page<Event> findByName(String name, Pageable pageable) {
-        return eventRepository.findByNameContainingIgnoreCase(name, pageable);
-    }
-
-    // ── READ ONE ─────────────────────────────────────────────────────────────
     /**
-     * Busca un evento por ID.
-     * Lanza ResourceNotFoundException (→ 404) si no existe.
+     * TASK 2 — Listado como DTO plano para renders masivos.
      */
+    public Slice<EventSummaryDTO> findAllSummaries(Pageable pageable) {
+        return eventRepository.findAllSummaries(pageable);
+    }
+
+    // ── FILTROS AVANZADOS (TASK 3) ────────────────────────────────────────────
+
+    /** TASK 3 — Búsqueda por ciudad (parcial, insensible) */
+    public Slice<Event> findByCity(String city, Pageable pageable) {
+        return eventRepository.findByCityContainingIgnoreCase(city, pageable);
+    }
+
+    /** TASK 3 — Filtro por categoría (nombre, parcial + insensible) */
+    public Slice<Event> findByCategoryName(String categoryName, Pageable pageable) {
+        return eventRepository.findByCategoryNameContainingIgnoreCase(categoryName, pageable);
+    }
+
+    /** TASK 3 — Rango de fechas */
+    public Slice<Event> findByDateBetween(String start, String end, Pageable pageable) {
+        return eventRepository.findByDateBetweenOrderByDateDesc(start, end, pageable);
+    }
+
+    /** TASK 3 — Capacidad mínima */
+    public Slice<Event> findByMinCapacity(Integer minCapacity, Pageable pageable) {
+        return eventRepository.findByVenueCapacityGreaterThanEqual(minCapacity, pageable);
+    }
+
+    /**
+     * TASK 3 / Escenario 3 — Búsqueda combinada ciudad + categoría.
+     * Acepta null en cualquiera de los dos parámetros (filtro libre).
+     */
+    public Slice<Event> findByCityAndCategory(String city, String categoryName, Pageable pageable) {
+        return eventRepository.findByCityAndCategory(city, categoryName, pageable);
+    }
+
+    /** Búsqueda por nombre parcial */
+    public Slice<Event> findByName(String name, Pageable pageable) {
+        return eventRepository.findByNameContainingIgnoreCaseOrderByDateDesc(name, pageable);
+    }
+
+    // ── CRUD ──────────────────────────────────────────────────────────────────
+
     public Event getById(Long id) {
         return eventRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "Evento con ID " + id + " no encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Evento con ID " + id + " no encontrado"));
     }
 
-    // ── CREATE ───────────────────────────────────────────────────────────────
     /**
-     * Guarda un nuevo evento en la BD.
-     * El ID es generado automáticamente por Hibernate (@GeneratedValue).
+     * TASK 1 — Crear evento con venue y categories.
+     * venueId y categoryIds vienen del formulario o del body REST.
      */
-    public Event createEvent(Event event) {
-        // El ID lo asigna la BD; asegurar que no venga del cliente
+    @Transactional
+    public Event createEvent(Event event, Long venueId, Set<Long> categoryIds) {
         event.setId(null);
+        event.setActive(true);
+
+        // Asignar Venue obligatorio
+        Venue venue = venueRepository.findById(venueId)
+                .orElseThrow(() -> new ResourceNotFoundException("Lugar con ID " + venueId + " no encontrado"));
+        event.setVenue(venue);
+
+        // Asignar categorías (si existen)
+        if (categoryIds != null && !categoryIds.isEmpty()) {
+            Set<Category> categories = categoryIds.stream()
+                    .map(catId -> categoryRepository.findById(catId)
+                            .orElseThrow(() -> new ResourceNotFoundException(
+                                    "Categoría con ID " + catId + " no encontrada")))
+                    .collect(Collectors.toSet());
+            event.setCategories(categories);
+        }
+
         return eventRepository.save(event);
     }
 
-    // ── UPDATE ───────────────────────────────────────────────────────────────
-    /**
-     * Actualiza un evento existente.
-     * Valida que el recurso exista antes de actualizar (→ 404 si no existe).
-     */
-    public Event updateEvent(Long id, Event updatedEvent) {
-        // Verifica existencia (lanza 404 si no existe)
+    @Transactional
+    public Event updateEvent(Long id, Event updatedEvent, Long venueId, Set<Long> categoryIds) {
         Event existing = getById(id);
-
-        // Actualizar los campos (conservar el ID original)
         existing.setName(updatedEvent.getName());
         existing.setDate(updatedEvent.getDate());
         existing.setDescription(updatedEvent.getDescription());
 
+        Venue venue = venueRepository.findById(venueId)
+                .orElseThrow(() -> new ResourceNotFoundException("Lugar con ID " + venueId + " no encontrado"));
+        existing.setVenue(venue);
+
+        if (categoryIds != null) {
+            Set<Category> categories = categoryIds.stream()
+                    .map(catId -> categoryRepository.findById(catId)
+                            .orElseThrow(() -> new ResourceNotFoundException(
+                                    "Categoría con ID " + catId + " no encontrada")))
+                    .collect(Collectors.toSet());
+            existing.setCategories(categories);
+        }
+
         return eventRepository.save(existing);
     }
 
-    // ── DELETE ───────────────────────────────────────────────────────────────
     /**
-     * Elimina físicamente un evento por ID.
-     * Lanza 404 si no existe.
-     * El controller devuelve 204 No Content al borrar exitosamente.
+     * TASK 1 — Borrado lógico: marca el evento como inactivo.
+     * @SQLRestriction lo oculta automáticamente de todas las queries.
      */
+    @Transactional
+    public void softDelete(Long id) {
+        Event event = eventRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Evento con ID " + id + " no encontrado"));
+        event.deactivate();
+        eventRepository.save(event);
+    }
+
+    /** Compatibilidad con código existente (usa soft-delete internamente) */
+    @Transactional
     public void deleteById(Long id) {
-        // Verifica que existe antes de borrar
-        if (!eventRepository.existsById(id)) {
-            throw new ResourceNotFoundException(
-                    "Evento con ID " + id + " no encontrado");
-        }
-        eventRepository.deleteById(id);
+        softDelete(id);
+    }
+
+    // ── Helper para AdminEventController (listado sin Slice) ─────────────────
+    public Slice<Event> findAll(Pageable pageable) {
+        return eventRepository.findCatalog(pageable);
     }
 }
