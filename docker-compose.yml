@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: talentboard-db
+
+    environment:
+      POSTGRES_DB: talentboard
+      POSTGRES_USER: talentboard
+      POSTGRES_PASSWORD: talentboard
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U talentboard"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+
+    container_name: talentboard-api
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/talentboard
+      SPRING_DATASOURCE_USERNAME: talentboard
+      SPRING_DATASOURCE_PASSWORD: talentboard
+
+      # JWT
+      JWT_SECRET: your-super-secret-key-change-in-production-min-32-chars
+      JWT_EXPIRATION: 86400000
+
+      # opcional pero recomendado
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_FLYWAY_ENABLED: "true"
+
+    restart: unless-stopped
+
+volumes:
+  pgdata:
