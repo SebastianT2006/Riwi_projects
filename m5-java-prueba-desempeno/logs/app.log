@@ -1,0 +1,56 @@
+abr 27, 2026 11:43:53 A. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de GestiÃ³n de Hospedaje
+abr 27, 2026 11:44:16 A. M. com.hotelnova.Main main
+INFORMACIÓN: Application closed by user: admin
+abr 27, 2026 11:45:37 A. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de Gestion de Hospedaje
+abr 27, 2026 11:46:36 A. M. com.hotelnova.Main main
+INFORMACIÓN: Application closed by user: admin
+abr 27, 2026 11:48:33 A. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de Gestion de Hospedaje
+abr 27, 2026 11:48:36 A. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de Gestion de Hospedaje
+abr 27, 2026 11:50:17 A. M. com.hotelnova.Main main
+INFORMACIÓN: Application closed by user: admin
+abr 27, 2026 11:51:16 A. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de Gestion de Hospedaje
+abr 27, 2026 12:28:48 P. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de Gestion de Hospedaje
+abr 27, 2026 12:29:48 P. M. com.hotelnova.dao.impl.RoomDAOImpl save
+INFORMACIÓN: Room saved: 001
+abr 27, 2026 12:29:48 P. M. com.hotelnova.service.impl.RoomServiceImpl createRoom
+INFORMACIÓN: Room created: 001
+abr 27, 2026 12:30:51 P. M. com.hotelnova.dao.impl.GuestDAOImpl save
+INFORMACIÓN: Guest saved: Sebas Torres
+abr 27, 2026 12:31:50 P. M. com.hotelnova.dao.impl.BookingDAOImpl save
+INFORMACIÓN: Booking created: id=1
+abr 27, 2026 12:31:50 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=1, room=101, guest=Sebas Torres, total=666400,00
+abr 27, 2026 12:32:04 P. M. com.hotelnova.dao.impl.BookingDAOImpl checkOut
+INFORMACIÓN: Check-out completed for booking: 1
+abr 27, 2026 12:32:04 P. M. com.hotelnova.service.impl.BookingServiceImpl checkOut
+INFORMACIÓN: Check-out performed for booking: 1
+abr 27, 2026 12:32:16 P. M. com.hotelnova.util.CsvExporter exportActiveBookings
+INFORMACIÓN: Active bookings exported to: exports/active_bookings_20260427_123216.csv
+abr 27, 2026 12:32:22 P. M. com.hotelnova.Main main
+INFORMACIÓN: Application closed by user: admin
+abr 27, 2026 12:40:31 P. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de Gestion de Hospedaje
+abr 27, 2026 12:41:17 P. M. com.hotelnova.Main main
+INFORMACIÓN: Application closed by user: admin
+abr 27, 2026 12:41:23 P. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de Gestion de Hospedaje
+abr 27, 2026 12:41:35 P. M. com.hotelnova.Main main
+INFORMACIÓN: Application closed by user: santi
+abr 27, 2026 12:41:39 P. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de Gestion de Hospedaje
+abr 27, 2026 12:42:11 P. M. com.hotelnova.Main main
+INFORMACIÓN: Application closed by user: admin
+abr 27, 2026 12:42:17 P. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de Gestion de Hospedaje
+abr 27, 2026 12:42:36 P. M. com.hotelnova.Main main
+INFORMACIÓN: Application closed by user: santi
+abr 27, 2026 12:43:57 P. M. com.hotelnova.Main main
+INFORMACIÓN: Starting HotelNova - Sistema de Gestion de Hospedaje
+abr 27, 2026 12:44:06 P. M. com.hotelnova.Main main
+ADVERTENCIA: Application closed after failed login attempts.

@@ -1,0 +1,54 @@
+abr 27, 2026 12:39:35 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:49:00 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:49:00 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=0, room=101, guest=Carlos López, total=95200,00
+abr 27, 2026 12:51:23 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:52:21 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:53:23 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:53:52 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:55:41 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:55:41 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=0, room=101, guest=Carlos López, total=95200,00
+abr 27, 2026 12:55:41 P. M. com.hotelnova.service.impl.BookingServiceImpl checkOut
+INFORMACIÓN: Check-out performed for booking: 1
+abr 27, 2026 12:55:41 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=10, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:58:06 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:58:06 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=0, room=101, guest=Carlos López, total=95200,00
+abr 27, 2026 12:58:06 P. M. com.hotelnova.service.impl.BookingServiceImpl checkOut
+INFORMACIÓN: Check-out performed for booking: 1
+abr 27, 2026 12:58:06 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=10, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:58:58 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:58:58 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=0, room=101, guest=Carlos López, total=95200,00
+abr 27, 2026 12:58:58 P. M. com.hotelnova.service.impl.BookingServiceImpl checkOut
+INFORMACIÓN: Check-out performed for booking: 1
+abr 27, 2026 12:58:58 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=10, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:59:13 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:59:13 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=0, room=101, guest=Carlos López, total=95200,00
+abr 27, 2026 12:59:13 P. M. com.hotelnova.service.impl.BookingServiceImpl checkOut
+INFORMACIÓN: Check-out performed for booking: 1
+abr 27, 2026 12:59:13 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=10, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:59:59 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=99, room=101, guest=Carlos López, total=190400,00
+abr 27, 2026 12:59:59 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=0, room=101, guest=Carlos López, total=95200,00
+abr 27, 2026 12:59:59 P. M. com.hotelnova.service.impl.BookingServiceImpl checkOut
+INFORMACIÓN: Check-out performed for booking: 1
+abr 27, 2026 12:59:59 P. M. com.hotelnova.service.impl.BookingServiceImpl createBooking
+INFORMACIÓN: Booking created: id=10, room=101, guest=Carlos López, total=190400,00
