@@ -1,0 +1,59 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Admin Principal",
+      "email": "admin@crudtask.com",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "f9d5",
+      "name": "prueba",
+      "email": "prueba@gmail.com",
+      "password": "123",
+      "role": "user"
+    },
+    {
+      "id": "803f",
+      "name": "1",
+      "email": "1@g",
+      "password": "1",
+      "role": "user"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "df30",
+      "title": "hola",
+      "description": "hola",
+      "status": "pending",
+      "userId": "f9d5",
+      "createdAt": "2026-02-02"
+    },
+    {
+      "title": "hola",
+      "description": "soy sebas prueba",
+      "status": "pending",
+      "userId": "803f",
+      "createdAt": "2026-02-02",
+      "id": "1bf1"
+    },
+    {
+      "id": "9bf8",
+      "title": "prueba",
+      "description": "prueba",
+      "status": "in_progress",
+      "userId": "803f",
+      "createdAt": "2026-02-02"
+    },
+    {
+      "id": "47d3",
+      "title": "Estudiar JavaScript2",
+      "description": "sds",
+      "status": "in_progress",
+      "userId": "803f",
+      "createdAt": "2026-02-03"
+    }
+  ]
+}
