@@ -1,0 +1,74 @@
+{
+  "Popular": [
+    {
+      "id": "3",
+      "image": "./img/Captura desde 2026-01-28 17-39-52.png",
+      "title": "Classic beef Burger",
+      "precio": 8.99,
+      "status": "bien",
+      "cantidad": 25
+    },
+    {
+      "id": "4",
+      "image": "./img/burger2.png",
+      "title": "Double bacon Melt",
+      "precio": 59.99,
+      "status": "bien",
+      "cantidad": "70"
+    },
+    {
+      "id": "5",
+      "image": "./img/papas.png",
+      "title": "Golden Fries",
+      "precio": 19.99,
+      "status": "bien",
+      "cantidad": 23
+    },
+    {
+      "id": "6",
+      "image": "./img/colaZero.png",
+      "title": "Cola zero",
+      "precio": 9.99,
+      "status": "bien",
+      "cantidad": 23
+    },
+    {
+      "id": "def9",
+      "image": "./img/donas.png",
+      "title": "Donut Box",
+      "precio": 19.99,
+      "status": "bien",
+      "cantidad": 18
+    },
+    {
+      "id": "6457",
+      "image": "./img/pizza.png",
+      "title": "Pizza",
+      "precio": 29.99,
+      "status": "bien",
+      "cantidad": 33
+    }
+  ],
+  "carrito": [
+    {
+      "id": "acd6",
+      "productoId": "3",
+      "imagen": "./img/Captura desde 2026-01-28 17-39-52.png",
+      "title": "Classic beef Burger",
+      "precio": 8.99,
+      "cantidad": 3
+    }
+  ],
+  "users": [
+    {
+      "email": "user",
+      "password": "123",
+      "rol": "admin"
+    },
+    {
+      "email": "user",
+      "password": "1234",
+      "rol": "client"
+    }
+  ]
+}
