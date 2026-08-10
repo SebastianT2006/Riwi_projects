@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulación del DOM</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { padding: 5px; }
+        button { margin-left: 5px; padding: 5px 10px; }
+        li { margin: 5px 0; }
+        .nota-btn { margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Gestor de Notas</h1>
+    <p>Escribe una nota y haz clic en "Agregar" para añadirla a la lista:</p>
+
+    <input type="text" id="notaInput" placeholder="Escribe tu nota aquí...">
+    <button id="agregarBtn">Agregar</button>
+
+    <ul id="listaNotas"></ul>
+
+    <!-- Vinculamos el archivo JS -->
+    <script src="manipulacion_dom.js"></script>
+</body>
+</html>
