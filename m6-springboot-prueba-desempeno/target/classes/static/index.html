@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentBoard | Gestión de Reclutamiento</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="stars-container"></div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- MAIN HEADER -->
+    <header class="app-header hidden" id="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <i data-lucide="layers" class="logo-icon"></i>
+                <span class="logo-text">Talent<span class="highlight">Board</span></span>
+            </div>
+            <div class="user-profile-header">
+                <div class="user-info">
+                    <span class="user-name" id="header-user-name">Usuario</span>
+                    <span class="user-role-badge" id="header-user-role">Candidato</span>
+                </div>
+                <button class="btn btn-icon-only btn-logout" id="logout-btn" title="Cerrar sesión">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- AUTH SECTION -->
+        <section id="auth-section" class="auth-section">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <i data-lucide="layers" class="logo-icon-large"></i>
+                    <h1>Talent<span class="highlight">Board</span></h1>
+                    <p class="auth-subtitle">Recruiting & Applicant Tracking System</p>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-container">
+                    <h2>Iniciar Sesión</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Correo Electrónico</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="mail" class="input-icon"></i>
+                                <input type="email" id="login-email" required placeholder="ejemplo@talentboard.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Contraseña</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="lock" class="input-icon"></i>
+                                <input type="password" id="login-password" required placeholder="••••••••">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span>Ingresar</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </form>
+                    <p class="auth-switch">¿No tienes cuenta? <a href="#" id="go-to-register">Regístrate aquí</a></p>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-container" class="hidden">
+                    <h2>Crear Cuenta</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Nombre Completo</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="user" class="input-icon"></i>
+                                <input type="text" id="register-name" required placeholder="Juan Pérez">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Correo Electrónico</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="mail" class="input-icon"></i>
+                                <input type="email" id="register-email" required placeholder="juan.perez@email.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Contraseña</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="lock" class="input-icon"></i>
+                                <input type="password" id="register-password" required placeholder="Mínimo 6 caracteres" minlength="6">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-role">Tipo de Perfil</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="users" class="input-icon"></i>
+                                <select id="register-role">
+                                    <option value="CANDIDATE">Candidato (Buscar empleos)</option>
+                                    <option value="RECRUITER">Reclutador (Publicar vacantes)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span>Registrarse</span>
+                            <i data-lucide="user-plus"></i>
+                        </button>
+                    </form>
+                    <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="go-to-login">Inicia sesión aquí</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD CONTAINER (Visible after Login) -->
+        <section id="dashboard-section" class="dashboard-section hidden">
+            <!-- TABS NAVIGATION -->
+            <div class="tabs-nav-container">
+                <nav class="tabs-nav" id="role-tabs-nav">
+                    <!-- Dynamic Tabs inserted by JS -->
+                </nav>
+            </div>
+
+            <!-- TAB CONTENT VIEWS -->
+            <div class="tab-content" id="tab-content-area">
+                
+                <!-- 1. VACANCIES VIEW (Available to Candidates and Recruiters/Admins) -->
+                <div id="view-vacancies" class="tab-pane active">
+                    <div class="view-header">
+                        <div>
+                            <h2 class="view-title">Vacantes Disponibles</h2>
+                            <p class="view-subtitle">Explora oportunidades de trabajo abiertas y postúlate.</p>
+                        </div>
+                        <button class="btn btn-primary hidden" id="btn-create-vacancy-modal">
+                            <i data-lucide="plus"></i>
+                            <span>Nueva Vacante</span>
+                        </button>
+                    </div>
+
+                    <!-- Search and Filter Bar -->
+                    <div class="filter-bar card">
+                        <div class="filter-group">
+                            <div class="input-wrapper">
+                                <i data-lucide="search" class="input-icon"></i>
+                                <input type="text" id="filter-search" placeholder="Buscar por título, área...">
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <select id="filter-workmode">
+                                <option value="">Todos los Modos</option>
+                                <option value="ON_SITE">Presencial</option>
+                                <option value="REMOTE">Remoto</option>
+                                <option value="HYBRID">Híbrido</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Vacancies Grid -->
+                    <div class="vacancies-grid" id="vacancies-grid">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+
+                <!-- 2. MY APPLICATIONS VIEW (Candidates Only) -->
+                <div id="view-my-applications" class="tab-pane">
+                    <div class="view-header">
+                        <div>
+                            <h2 class="view-title">Mis Postulaciones</h2>
+                            <p class="view-subtitle">Seguimiento de tus procesos de selección actuales.</p>
+                        </div>
+                    </div>
+                    <div class="applications-container" id="my-applications-list">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- 3. RECRUITER APPLICATIONS VIEW (Recruiters and Admins Only) -->
+                <div id="view-recruiter-applications" class="tab-pane">
+                    <div class="view-header">
+                        <div>
+                            <h2 class="view-title">Gestión de Candidatos</h2>
+                            <p class="view-subtitle">Revisa postulaciones recibidas y programa entrevistas.</p>
+                        </div>
+                    </div>
+                    <div class="card table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Candidato</th>
+                                    <th>Vacante</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recruiter-applications-table-body">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 4. INTERVIEWS VIEW (Recruiters and Admins Only) -->
+                <div id="view-interviews" class="tab-pane">
+                    <div class="view-header">
+                        <div>
+                            <h2 class="view-title">Calendario de Entrevistas</h2>
+                            <p class="view-subtitle">Monitorea y califica las entrevistas programadas.</p>
+                        </div>
+                    </div>
+                    <div class="interviews-grid" id="interviews-grid">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- CREATE VACANCY MODAL -->
+    <div id="modal-vacancy" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="vacancy-modal-title">Crear Nueva Vacante</h3>
+                <button class="btn-close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="vacancy-form">
+                <input type="hidden" id="vacancy-id-input">
+                <div class="form-group">
+                    <label for="vac-title">Título de la Vacante</label>
+                    <input type="text" id="vac-title" required placeholder="Ej: Desarrollador Java Backend Senior">
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="vac-area">Área / Departamento</label>
+                        <input type="text" id="vac-area" required placeholder="Ej: Tecnología">
+                    </div>
+                    <div class="form-group">
+                        <label for="vac-workmode">Modalidad</label>
+                        <select id="vac-workmode" required>
+                            <option value="REMOTE">Remoto</option>
+                            <option value="HYBRID">Híbrido</option>
+                            <option value="ON_SITE">Presencial</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="vac-salary-min">Salario Mínimo (Opcional)</label>
+                        <input type="number" id="vac-salary-min" placeholder="Ej: 3000">
+                    </div>
+                    <div class="form-group">
+                        <label for="vac-salary-max">Salario Máximo (Opcional)</label>
+                        <input type="number" id="vac-salary-max" placeholder="Ej: 5000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="vac-description">Descripción de la Oferta</label>
+                    <textarea id="vac-description" required rows="6" placeholder="Escribe las responsabilidades, requisitos y beneficios..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Vacante</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCHEDULE INTERVIEW MODAL -->
+    <div id="modal-schedule-interview" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Programar Entrevista</h3>
+                <button class="btn-close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="interview-form">
+                <input type="hidden" id="int-application-id">
+                <div class="form-group">
+                    <label>Candidato</label>
+                    <input type="text" id="int-candidate-name" readonly class="input-readonly">
+                </div>
+                <div class="form-group">
+                    <label>Puesto</label>
+                    <input type="text" id="int-vacancy-title" readonly class="input-readonly">
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="int-date">Fecha de la Entrevista</label>
+                        <input type="date" id="int-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="int-time">Hora</label>
+                        <input type="time" id="int-time" required>
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="int-type">Tipo de Entrevista</label>
+                        <select id="int-type" required>
+                            <option value="HR">Recursos Humanos (HR)</option>
+                            <option value="TECHNICAL">Técnica</option>
+                            <option value="CULTURAL_FIT">Fit Cultural</option>
+                            <option value="FINAL">Entrevista Final</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="int-interviewer">Entrevistador</label>
+                        <select id="int-interviewer" required>
+                            <!-- Filled dynamically by JS with Admins/Recruiters -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="int-observations">Instrucciones / Observaciones (Opcional)</label>
+                    <textarea id="int-observations" rows="3" placeholder="Enlace de videollamada, temas a tratar..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Programar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- UPDATE INTERVIEW RESULT MODAL -->
+    <div id="modal-interview-result" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Calificar Entrevista</h3>
+                <button class="btn-close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="interview-result-form">
+                <input type="hidden" id="res-interview-id">
+                <div class="form-group">
+                    <label for="res-status">Resultado</label>
+                    <select id="res-status" required>
+                        <option value="PASSED">Aprobado (Pasa a siguiente etapa)</option>
+                        <option value="FAILED">Desaprobado (Rechazar postulación)</option>
+                        <option value="NO_SHOW">No se presentó</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="res-observations">Feedback / Comentarios de la Entrevista</label>
+                    <textarea id="res-observations" rows="5" required placeholder="Escribe el feedback detallado de la entrevista para el candidato..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Calificación</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="/js/app.js"></script>
+</body>
+</html>
