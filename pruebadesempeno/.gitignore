@@ -1,0 +1,44 @@
+# =========================
+# Maven
+# =========================
+target/
+*.jar
+*.war
+*.ear
+
+# =========================
+# Java
+# =========================
+*.class
+*.log
+
+# =========================
+# IDEs (IntelliJ, Eclipse, NetBeans)
+# =========================
+.idea/
+*.iml
+*.iws
+*.ipr
+.settings/
+.classpath
+.project
+.vscode/
+
+# =========================
+# Sistema operativo
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Configuración sensible
+# =========================
+*.properties
+.env
+
+# =========================
+# Maven Wrapper (opcional)
+# =========================
+.mvn/
+mvnw
+mvnw.cmd
