@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${tituloPantalla}">Catálogo Estático</title>
+
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .empty-state {
+            color: #888;
+            font-style: italic;
+        }
+
+        .pagination {
+            margin-top: 20px;
+        }
+
+        .pagination a {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            text-decoration: none;
+            margin-right: 5px;
+        }
+
+        .current-page {
+            font-weight: bold;
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{layout/componentes :: navbar}"></div>
+
+<div style="margin: 20px;">
+
+    <h1 th:text="${tituloPantalla}">Lista de Libros</h1>
+
+    <div style="margin-bottom: 20px;">
+        <a th:href="@{/admin/libros/nuevo}"
+           style="padding: 10px; background-color: #008CBA; color: white; text-decoration: none;">
+            + Agregar Nuevo Libro
+        </a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(libros)}" class="empty-state">
+        <p>No hay libros registrados en el sistema actualmente.</p>
+    </div>
+
+    <table th:unless="${#lists.isEmpty(libros)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>ISBN</th>
+            <th>Año</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="libro : ${libros}">
+            <td th:text="${libro.id}">1</td>
+            <td th:text="${libro.titulo}">El Quijote</td>
+            <td th:text="${libro.autor}">Cervantes</td>
+            <td th:text="${libro.isbn}">123-456</td>
+            <td th:text="${#temporals.format(libro.fechaPublicacion, 'yyyy')}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- PAGINACIÓN -->
+
+<div class="pagination">
+
+    <a th:if="${hasPrevious}"
+       th:href="@{/admin/libros(page=${currentPage - 1}, size=${size})}">
+        Anterior
+    </a>
+
+    <span style="margin-right: 10px;">
+        Página <span th:text="${currentPage + 1}">1</span>
+    </span>
+
+    <a th:if="${hasNext}"
+       th:href="@{/admin/libros(page=${currentPage + 1}, size=${size})}">
+        Siguiente
+    </a>
+
+</div>
+
+</div>
+
+<div th:replace="~{layout/componentes :: footer}"></div>
+
+</body>
+</html>
